@@ -1,5 +1,3 @@
-# Project Plan
-
 ## Project aim
 
 The aim of this project is to reproduce and validate the key findings of the "RNA-seq and Tn-seq reveal fitness
