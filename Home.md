@@ -3,8 +3,30 @@
 
 ## Quality control
 
-The first step was to check the quality of the data used. For this purpose I used `FastQC` which I ran against reads obtained using PacBio ([Job script](../blob/master/code/01_raw_qc.job)). It is not an ideal software for this task as Pacbio provides long-reads while this software suite was designed for Iluminna which produces short-reads, which might lead to false negative results of some of the tests. Finally I used `MultiQc` to aggregate all the results into one comperhensive report, which can be viewd [here](https://2002jan.github.io/uu-ga-2026/results/raw_qc_aggregated/pacbio_fastqc_summary.html)
+The first step was to check the quality of the data used. For this purpose I used `FastQC` which I ran against reads obtained using PacBio ([Job script](../blob/master/code/01_raw_qc.job)). It is not an ideal software for this task as Pacbio provides long-reads while this software suite was designed for Iluminna which produces short-reads, which might lead to false negative results of some of the tests. Finally I used `MultiQc` to aggregate all the results into one comprehensive report, which can be viewed [here](https://2002jan.github.io/uu-ga-2026/results/raw_qc_aggregated/pacbio_fastqc_summary.html).
 
 ![FastQc statue checks](assets/fastqc-status-check.png)
+
+The results do not look the best at the first sight, but when we take the drawbacks mentioned above into consideration the results do not look that bad and also I do not have other data so I will proceed with the PacBio reads.
+
+## Genome assembly 
+
+The next step was to assembly whole genome using the PacBio reads. For the assembly I used `Canu` ([Job script](../blob/master/code/02_asm.job)), and for the `genomeSize` parameter I used value of `4.5mBp`, which I estimated by looking at the `Enterococcus faecium` genomes on NCBI and choose a value little bit higher as some people recommended it online.
+
+To validate my assembly I blasted it against the NCBI's "Refseq prokaryote reference genomes" database. The reason why I used this much smaller database is that the assembly was too large for online blast tools and there were problems with uppmax at that time, so I needed to run it locally, for which I used docker and the `ncbi/blast` image, which allowed me to download the mentioned database as well as run the blast itself without need to install any additional software on my computer.
+
+The two post important results from the blast are for the first and the biggest assembly. The first one is that genome has `suggestCircular=yes` which is good, as we are working with prokaryotic organisms. The second one is that the first significant alignment is with a chromosome, and to be more precised chromosome of the same species but different strain, with a very high score of `2.541e+05`. Below is the table with first 8 alignments based on the score
+
+
+| Sequence ID | Species/Strain name | Score (Bits) | E-value |
+|---|---|---|---|
+| NZ_CP038996.1 | Enterococcus faecium strain SRR24 chromosome, complete sequence | 2.541e+05 | 0.0 |
+| NZ_CP079880.1 | Enterococcus lactis strain CX 2-6_2 chromosome, complete sequence | 79809 | 0.0 |
+| NZ_NBSL01000002.1 | Enterococcus avium strain FDAARGOS_182 scf7180000004944, whole genome shotgun sequence | 41076 | 0.0 |
+| NZ_JBMOTK010000002.1 | Enterococcus entomosocium strain BT0165 3, whole genome shotgun sequence | 39925 | 0.0 |
+| NZ_AP022822.1 | Enterococcus saigonensis strain VE80 chromosome, complete sequence | 25363 | 0.0 |
+| NZ_CP022930.1 | Enterococcus durans strain BDGP3 chromosome, complete sequence | 24943 | 0.0 |
+| NZ_CP068483.1 | Enterococcus hirae strain FDAARGOS_1123 chromosome | 24727 | 0.0 |
+| NZ_KE136488.1 | Enterococcus villorum ATCC 700913 acOto-supercont2.1, whole genome shotgun sequence | 24456 | 0.0 |
 
 
