@@ -47,3 +47,9 @@ The whole [Quast report can be found here](https://2002jan.github.io/uu-ga-2026/
 | N50 | 2.77 Mb | This value is equal to the largest contig (which is confirmed by `L50` = 1), which means that a single contig accounts for over half of total assembly length, which indicates that the assembly worked well and the chromosome has been resolved in one piece. | 
 | Genome fraction | 88.5% | This value indicates that 88.5% of the reference genome is covered by the assembly. This would be concering but becuase reference is a different strain such value can be expected. |
 | GC% match | 37.77 vs 38.02 | GC content difference between reference and assembly is only 0.25 percentage points, which is very small and can be expected in strain-level variation and suggests no contamination. |
+
+### Mummer plot
+
+Third tool I used for evaluation was `Mummer`, using which I generated a Mummer plot of assembly alignment against the reference ([Full script can be found here](../blob/master/code/04_mummer.job)). 
+
+![Mummer plot](assets/mummer.png)
