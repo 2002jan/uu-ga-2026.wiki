@@ -37,6 +37,13 @@ The two post important results from the blast are for the first and the biggest 
 
 ### Quast
 
-Another tool I used to evolute the assembly was `Quast`. This tool also works with only assembled genome, but I decided to look for a reference genome on NCBI to have a broader picture. I ended up using [Genome assembly ASM973400v2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/), which also has a `reference` tag. The only important disclaimer here is that the reference genome is from a different strain of `Enterococcus faecium`, which is why we can except some difference between assembly and reference, but nevertheless it will help to evaluate the assembly. The script I used for running this software [can be found here](../blob/master/code/03_quast.job)
+Another tool I used to evolute the assembly was `Quast`. This tool also works with only assembled genome, but I decided to look for a reference genome on NCBI to have a broader picture. I ended up using [Genome assembly ASM973400v2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/), which also has a `reference` tag. The only important disclaimer here is that the reference genome is from a different strain of `Enterococcus faecium`, which is why we can except some difference between assembly and reference, but nevertheless it will help to evaluate the assembly. The script I used for running this software [can be found here](../blob/master/code/03_quast.job).
 
-[Report](https://2002jan.github.io/uu-ga-2026/results/quast/report.html)
+The whole [Quast report can be found here](https://2002jan.github.io/uu-ga-2026/results/quast/report.html), but I will focus here on the most relevant metrics/scores. 
+
+| Metric | Value | Comment |
+|---|---|---|
+| # contigs | 11 | Having only 11 contigs is very good as the whole genome is 1 contig plus plasmids. In this case one contig is 2.77 Mb which means that it is probably close to complete genome which was also confirmed by blast. |
+| N50 | 2.77 Mb | This value is equal to the largest contig (which is confirmed by `L50` = 1), which means that a single contig accounts for over half of total assembly length, which indicates that the assembly worked well and the chromosome has been resolved in one piece. | 
+| Genome fraction | 88.5% | This value indicates that 88.5% of the reference genome is covered by the assembly. This would be concering but becuase reference is a different strain such value can be expected. |
+| GC% match | 37.77 vs 38.02 | GC content difference between reference and assembly is only 0.25 percentage points, which is very small and can be expected in strain-level variation and suggests no contamination. |
