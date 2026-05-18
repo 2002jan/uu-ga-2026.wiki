@@ -13,7 +13,12 @@ The results do not look the best at the first sight, but when we take the drawba
 
 The next step was to assembly whole genome using the PacBio reads. For the assembly I used `Canu` ([Job script](../blob/master/code/02_asm.job)), and for the `genomeSize` parameter I used value of `4.5mBp`, which I estimated by looking at the `Enterococcus faecium` genomes on NCBI and choose a value little bit higher as some people recommended it online.
 
-To validate my assembly I blasted it against the NCBI's "Refseq prokaryote reference genomes" database. The reason why I used this much smaller database is that the assembly was too large for online blast tools and there were problems with uppmax at that time, so I needed to run it locally, for which I used docker and the `ncbi/blast` image, which allowed me to download the mentioned database as well as run the blast itself without need to install any additional software on my computer.
+
+## Assembly evaluation
+
+### Blast
+
+Firstly to validate my assembly I blasted it against the NCBI's "Refseq prokaryote reference genomes" database. The reason why I used this much smaller database is that the assembly was too large for online blast tools and there were problems with uppmax at that time, so I needed to run it locally, for which I used docker and the `ncbi/blast` image, which allowed me to download the mentioned database as well as run the blast itself without need to install any additional software on my computer.
 
 The two post important results from the blast are for the first and the biggest assembly. The first one is that genome has `suggestCircular=yes` which is good, as we are working with prokaryotic organisms. The second one is that the first significant alignment is with a chromosome, and to be more precised chromosome of the same species but different strain, with a very high score of `2.541e+05`. Below is the table with first 8 alignments based on the score
 
@@ -30,3 +35,8 @@ The two post important results from the blast are for the first and the biggest 
 | NZ_KE136488.1 | Enterococcus villorum ATCC 700913 acOto-supercont2.1, whole genome shotgun sequence | 24456 | 0.0 |
 
 
+### Quast
+
+Another tool I used to evolute the assembly was `Quast`. This tool also works with only assembled genome, but I decided to look for a reference genome on NCBI to have a broader picture. I ended up using [Genome assembly ASM973400v2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009734005.1/), which also has a `reference` tag. The only important disclaimer here is that the reference genome is from a different strain of `Enterococcus faecium`, which is why we can except some difference between assembly and reference, but nevertheless it will help to evaluate the assembly. The script I used for running this software [can be found here](../blob/master/code/03_quast.job)
+
+[Report](https://2002jan.github.io/uu-ga-2026/results/quast/report.html)
