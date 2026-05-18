@@ -53,3 +53,7 @@ The whole [Quast report can be found here](https://2002jan.github.io/uu-ga-2026/
 Third tool I used for evaluation was `Mummer`, using which I generated a Mummer plot of assembly alignment against the reference ([Full script can be found here](../blob/master/code/04_mummer.job)). 
 
 ![Mummer plot](assets/mummer.png)
+
+Alignment plot reveals a dominant reverse diagonal across the largest contig (tig00000002), indicating the chromosome was assembled in reverse relative to the reference. Two forward diagonal segments aligning to opposite termini of the reference confirm the prokaryotic circular chromosome, as the assembly and reference are linearized at different positions. Small contigs show no coherent alignment to the reference, consistent with plasmids.
+
+
