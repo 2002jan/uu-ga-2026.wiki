@@ -72,3 +72,21 @@ The substitution spectrum showed a clear transition dominated pattern, with A->G
 | Mean mapping depth | 0.88x |
 | Mean mapping quality | 47.8 |
 | Ts/Tv ratio | ~3.0 |
+
+
+## Annotation
+
+For the annotation I used `Prokka`, which is a "rapid prokaryotic genome annotation" software ([For full script click here](../blob/master/code/06_prokka.job)).
+
+
+| Feature | Value |
+|---|---|
+| Contigs | 11 |
+| Bases | 3,168,420 |
+| CDS | 3,135 |
+| Genes | 3,241 |
+| rRNA | 20 |
+| tRNA | 85 |
+| tmRNA | 1 |
+
+
