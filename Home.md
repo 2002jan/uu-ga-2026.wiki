@@ -58,7 +58,7 @@ Alignment plot reveals a dominant reverse diagonal across the largest contig (ti
 
 ### BCFtools Variant Analysis
 
-For variant calling I used `BCFtools` and mapped the assembled contigs against the reference genome. A total of ~6,280 variant sites were identified across the 86.7% of the reference covered by the assembly, with a mean mapping depth of 0.88x. The mean mapping quality of 47.8 indicates reliable alignment of the contigs to the reference.
+For variant calling I used `BCFtools` and mapped the assembled contigs against the reference genome ([For job script click here](../blob/master/code/05_snp_calling.job)). A total of ~6,280 variant sites were identified across the 86.7% of the reference covered by the assembly, with a mean mapping depth of 0.88x. The mean mapping quality of 47.8 indicates reliable alignment of the contigs to the reference.
 
 ![Substitutions plot](assets/substitutions.png)
 
