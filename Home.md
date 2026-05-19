@@ -56,4 +56,19 @@ Third tool I used for evaluation was `Mummer`, using which I generated a Mummer 
 
 Alignment plot reveals a dominant reverse diagonal across the largest contig (tig00000002), indicating the chromosome was assembled in reverse relative to the reference. Two forward diagonal segments aligning to opposite termini of the reference confirm the prokaryotic circular chromosome, as the assembly and reference are linearized at different positions. Small contigs show no coherent alignment to the reference, consistent with plasmids.
 
+### BCFtools Variant Analysis
 
+For variant calling I used `BCFtools` and mapped the assembled contigs against the reference genome. A total of ~6,280 variant sites were identified across the 86.7% of the reference covered by the assembly, with a mean mapping depth of 0.88x. The mean mapping quality of 47.8 indicates reliable alignment of the contigs to the reference.
+
+![Substitutions plot](assets/substitutions.png)
+
+The substitution spectrum showed a clear transition dominated pattern, with A->G, G->A, C->T, and T->C substitutions each accounting for approximately 1,200 variants, while transversions were much less frequent, with the cumulative Ts/Tv ratio of ~3.0.
+
+
+| Metric | Value |
+|---|---|
+| Total variant sites | ~6,280 |
+| Reference coverage | 86.7% |
+| Mean mapping depth | 0.88x |
+| Mean mapping quality | 47.8 |
+| Ts/Tv ratio | ~3.0 |
