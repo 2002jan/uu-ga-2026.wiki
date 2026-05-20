@@ -7,11 +7,11 @@ The first step was to check the quality of the data used. For this purpose I use
 
 ![FastQc statue checks](assets/fastqc-status-check.png)
 
-The results do not look the best at the first sight, but when we take the drawbacks mentioned above into consideration the results do not look that bad and also I do not have other data so I will proceed with the PacBio reads.
+As I anticipated given the long-read nature of the data, several FastQC modules flagged warnings or failures across all six partitions. Per `Base Sequence Quality` and `Per Sequence Quality` Scores failed universally. This is expected, as PacBio subreads have a characteristic high raw error rate (~15%) and a quality score distribution that falls outside values expected for Illumina. `Sequence Length Distribution` was flagged as a warning in all samples, which also reflects the variable length nature of PacBio subreads rather than a data issue. `Per Base Sequence Content` and `Per Sequence GC Content` showed mixed results (warnings/fails), likely driven by the non-uniform base composition expected for long reads and the relatively low read counts per partition. `Basic Statistics`, `Per Base N Content`, `Sequence Duplication Levels`, and `Overrepresented Sequences` all passed, confirming no major contamination, or artifactual duplication. Overall, the results are consistent with what is expected when applying FastQC to PacBio and do not indicate underlying data quality problems.
 
 ## Genome assembly 
 
-The next step was to assembly whole genome using the PacBio reads. For the assembly I used `Canu` ([Job script](../blob/master/code/02_asm.job)), and for the `genomeSize` parameter I used value of `4.5mBp`, which I estimated by looking at the `Enterococcus faecium` genomes on NCBI and choose a value little bit higher as some people recommended it online.
+The next step was to assembly whole genome using the PacBio reads. For the assembly I used `Canu` ([Job script](../blob/master/code/02_asm.job)), and for the `genomeSize` parameter I used value of `4.5mBp`, which I estimated by looking at the `Enterococcus faecium` genomes on NCBI and choose a value little bit higher in order to account for potential error in my estimates
 
 
 ## Assembly evaluation
@@ -78,15 +78,31 @@ The substitution spectrum showed a clear transition dominated pattern, with A->G
 
 For the annotation I used `Prokka`, which is a "rapid prokaryotic genome annotation" software ([For full script click here](../blob/master/code/06_prokka.job)).
 
+| Feature | Prokka Assembly | Reference (NCBI) | Difference |
+|---|---|---|---|
+| Total genes | 3,241 | 2,902 | +339 |
+| CDS | 3,135 | 2,810 | +325 |
+| rRNA | 20 | 18 (6x5S, 6x16S, 6x23S) | +2 |
+| tRNA | 85 | 70 | +15 |
+| tmRNA | 1 | - | - |
 
-| Feature | Value |
-|---|---|
-| Contigs | 11 |
-| Bases | 3,168,420 |
-| CDS | 3,135 |
-| Genes | 3,241 |
-| rRNA | 20 |
-| tRNA | 85 |
-| tmRNA | 1 |
+Compared to the reference strain (annotated by NCBI PGAP), the assembly has 325 additional CDS and 339 additional genes. This excess is consistent with the extra sequence identified in the QUAST analysis and likely reflects strain specific accessory genome content such as genomic islands or plasmid-carried genes.
 
+The RNA complement is consistent with a complete assembly. The 20 rRNA genes represent 6-7 full rRNA operons, closely matching the 6 complete operons in the reference (6x5S, 6x16S, 6x23S). The tRNA count of 85 exceeds the reference's 70, with the additional tRNAs likely residing on the strain-specific contigs absent from the reference. The presence of a single tmRNA confirms the core chromosome is intact. Overall, the annotation results look good when compared with the reference and consistent with a near-complete assembly of a divergent strain carrying additional genome content.
 
+## BWA Alignment
+
+For this step I used `BWA` to align transcriptomics data against the annotated genome. Firstly I indexed the genome and then used `bwa mem` to align both paired and single reads, merged all the outputs for each sample using `samtools merge` and finally calculated stats also using `samtools` ([For full script click here](../blob/master/code/07_bwa_align.job)).
+
+| Sample | Total reads | % Mapped | % Properly paired | Secondary alignments | Singletons |
+|---|---|---|---|---|---|
+| ERR1797969 | 36 047 083 | 98.51% | 96.15% | 36 883 | 1 957 |
+| ERR1797970 | 38 316 844 | 98.57% | 96.33% | 41 830 | 2 410 |
+| ERR1797971 | 37 885 366 | 98.54% | 96.48% | 38 937 | 2 112 |
+| ERR1797972 | 37 395 765 | 98.78% | 96.80% | 28 378 | 1 210 |
+| ERR1797973 | 35 171 256 | 98.80% | 96.88% | 26 261 | 1 370 |
+| ERR1797974 | 32 919 545 | 98.81% | 96.88% | 24 744 | 1 198 |
+
+All six samples showed excellent alignment quality to the assembled genome. Mapping rates ranged between 98.51-98.81%, with properly paired reads between 96.15-96.88%. Secondary alignments were low (<0.1% of reads), singletons are negligible, and also no duplicates or supplementary alignments.
+
+These metrics confirm high-quality libraries and a robust genome assembly for expression analysis. Also the difference between Serum (69-71) and BH (72-74) are negligible.
