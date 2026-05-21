@@ -106,3 +106,21 @@ For this step I used `BWA` to align transcriptomics data against the annotated g
 All six samples showed excellent alignment quality to the assembled genome. Mapping rates ranged between 98.51-98.81%, with properly paired reads between 96.15-96.88%. Secondary alignments were low (<0.1% of reads), singletons are negligible, and also no duplicates or supplementary alignments.
 
 These metrics confirm high-quality libraries and a robust genome assembly for expression analysis. Also the difference between Serum (69-71) and BH (72-74) are negligible.
+
+## HTSeq Read Counting
+
+Read counting was performed using `HTSeq-count` against the annotated genome, across three replicates of two conditions: Serum (69–71) and BH (72–74) ([For full script click here](../blob/master/code/08_run_htseq.job)). Then all the counts were combined into one `tsv` file using a [python script](../blob/master/code/08_5_htseq_build_matrix.py).
+
+| Sample | Condition | Total reads | `__no_feature` | `__ambiguous` | `__too_low_aQual` | `__not_aligned` | Assigned reads | Assignment rate |
+|---|---|---|---|---|---|---|---|---|
+| ERR1797969 | Serum | 36,047,083 | 21,838,746 | 6,956 | 555,385 | 322,015 | 13,323,981 | 37.0% |
+| ERR1797970 | Serum | 38,316,844 | 22,330,423 | 11,028 | 620,830 | 320,849 | 15,033,714 | 39.2% |
+| ERR1797971 | Serum | 37,885,366 | 22,546,052 | 10,209 | 641,854 | 324,769 | 14,362,482 | 37.9% |
+| ERR1797972 | BH | 37,395,765 | 22,511,345 | 19,285 | 460,379 | 269,331 | 14,135,425 | 37.8% |
+| ERR1797973 | BH | 35,171,256 | 20,440,089 | 19,854 | 394,619 | 242,585 | 14,074,109 | 40.0% |
+| ERR1797974 | BH | 32,919,545 | 19,464,775 | 20,564 | 396,498 | 229,064 | 12,808,644 | 38.9% |
+
+The resulting assignment rates of 37–40% were below the expected 70–85% for prokaryotic RNA-Seq, with `__no_feature` accounting for 55–60% of all reads per sample. This is most likely attributable to rRNA contamination, because reads mapped to the 20 rRNA genes annotated probbaly fall into `__no_feature` when `HTSeq` is run with `-t CDS`, since rRNA features are excluded from counting. 
+
+Despite the low overall assignment rate, the results remain suitable for differential expression analysis. Approximately 13–15 million reads were successfully assigned for each sample. Moreover, the assignment rates are highly consistent across both conditions (BH: 38.9% mean, Serum: 38.0% mean), meaning the read loss is symmetric and does not introduce bias into comparisons. The remaining summary counters: `__ambiguous` (< 0.1%), `__not_aligned` (~0.9%, consistent with BWA flagstat), and `__alignment_not_unique` (0), all of which are within acceptable ranges.
+
