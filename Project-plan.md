@@ -126,7 +126,7 @@ project_root/
 
 ## Metadata Plan
 
-The metadata file `data/metadata/sample_information.csv` will contain the following columns:
+The metadata file `data/metadata/sample_information.csv` ([For current version click here](../blob/master/data/metadata/sample_information.csv)) will contain the following columns:
 
 | Column              | Example                              |
 |---------------------|--------------------------------------|
