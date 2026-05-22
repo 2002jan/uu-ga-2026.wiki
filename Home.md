@@ -169,3 +169,10 @@ The top 20 DEG heatmap showed clean, unambiguous separation of the two condition
 | 19 | LBPAPNCJ_02580 | purH   |   1336.02  |          7.2919  | 0.322905 |  22.5822 | 6.48383e-113 | 9.29576e-111 | Up in Serum   |
 | 20 | LBPAPNCJ_00386 | -      |    438.68  |         -3.96042 | 0.175422 | -22.5766 | 7.36533e-113 | 1.00316e-110 | Up in BH      |
 
+## Comparison with the original paper
+
+The original study identified 860 DEGs representing 27.8% of the genome, using a threshold of q < 0.001 and fold change > 2. My analysis identified 995 DEGs using slightly more lenient thresholds (padj < 0.05, |log2FC| > 1) and mapping to a different assembled genome, which together most likely accounted for the increase in DEG count. The scale and direction of the transcriptional response are consistent between the two.
+
+The most important finding from Zhang et al. is the upregulation of the *de novo* purine biosynthesis pathway in serum which is strongly reproduced in our results. Multiple *pur* operon genes (purM, purB, purH, purL) appear among the most significantly differentially expressed genes in our dataset, with log2 fold changes of 4-8 and adjusted p-values approaching zero. This is consistent with the biological interpretation that serum is a purine-limited environment, forcing *E. faecium* to activate *de novo* purine synthesis for survival and replication. The upregulation of fatty acid biosynthesis genes (accA, fabH) in BH medium is also consistent with the paper's findings regarding active membrane biogenesis during growth in a nutrient-rich laboratory medium.
+
+Top 3 DEGs in our analysis (LBPAPNCJ_00211, LBPAPNCJ_01534, LBPAPNCJ_00209) could not be assigned gene names by Prokka, yet show some of the highest fold changes in the entire dataset (log2FC 5.96-7.61, all strongly upregulated in serum). Zhang et al. reported a 58.4 kbp prophage-like gene cluster with significantly higher expression in serum, and these unnamed  genes in my assembly are strong candidates for belonging to this cluster. 
