@@ -44,8 +44,6 @@ flowchart TD
     subgraph QC["Quality Control"]
         direction LR
         B[Raw read QC\nFastQC - 10 min]
-        B --> C[Adapter & quality trimming\nTrimmomatic - 50min per file]
-        C --> D[Post-trim QC\nFastQC - 10min]
     end
 
     subgraph ASSEMBLY["Genome Assembly"]
@@ -65,7 +63,6 @@ flowchart TD
     subgraph ANNOTATION[Annotation]
         direction LR
         A1[Annotation\nProkka - 5min]
-        A1 --> A2[Functional annotation\neggNOGmapper - 13h]
     end
     ASSEMBLY_EVALUATION --> ANNOTATION
 
@@ -84,7 +81,6 @@ flowchart TD
     subgraph EXTRA[Extra analysis]
         direction LR
         E1[Evaluate antibiotic resistance potential]
-        E2[Identify essential genes for growth in human serum based on the Tn-Seq data analysis]
     end
     ANNOTATION --> EXTRA
     TNSEQ --> EXTRA
@@ -120,25 +116,6 @@ I will store data on the allocated 32GB on UPPMAX and also have backup of each r
 
 ```
 project_root/
-├── analyses/
-│   ├── 01_preprocessing/
-│   │   ├── fastqc_raw/
-│   │   ├── trimmomatic/
-│   │   └── fastqc_trimmed/
-│   ├── 02_genome_assembly/
-│   │   └── canu_pacbio/
-│   ├── 03_assembly_evaluation/
-│   │   ├── quast/
-│   │   ├── mummerplot/
-│   │   └── bcftools/
-│   ├── 04_annotation/
-│   │   ├── prokka/
-│   │   └── eggnog/
-│   ├── 05_rnaseq/
-│   │   └── bwa_mapping/
-│   └── 06_tnseq/
-│       ├── htseq_counts/
-│       └── deseq2/
 ├── code/ #Folder with scripts
 ├── data/
 │   ├── metadata/
