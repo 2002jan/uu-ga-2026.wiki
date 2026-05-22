@@ -124,3 +124,48 @@ The resulting assignment rates of 37–40% were below the expected 70–85% for 
 
 Despite the low overall assignment rate, the results remain suitable for differential expression analysis. Approximately 13–15 million reads were successfully assigned for each sample. Moreover, the assignment rates are highly consistent across both conditions (BH: 38.9% mean, Serum: 38.0% mean), meaning the read loss is symmetric and does not introduce bias into comparisons. The remaining summary counters: `__ambiguous` (< 0.1%), `__not_aligned` (~0.9%, consistent with BWA flagstat), and `__alignment_not_unique` (0), all of which are within acceptable ranges.
 
+## Deseq2 expression analysis
+
+Differential expression analysis was performed using `DESeq2` ([For full R script click here](../blob/master/code/09_run_deseq2.R)). Genes with fewer than 10 total counts across all samples were excluded prior to analysis, and differentially expressed genes (DEGs) were defined by an adjusted p-value threshold of `padj` < 0.05 and an absolute `log2 fold change` greater than 1. The contrast was set as Serum vs BH, meaning positive `log2FC` values indicate higher expression in serum and negative values indicate higher expression in BH.
+
+PCA of variance stabilized counts showed near-perfect separation of the two conditions along PC1, which accounted for 92% of total variance, with PC2 explaining only 3%. Replicates within each condition clustered tightly (along PC1), confirming high technical reproducibility across all six samples and indicating that the dominant source of biological variation in the dataset is the condition difference rather than technical noise.
+
+![PCA Plot](assets/pca_plot.png)
+
+A total of 995 DEGs were identified, with 518 upregulated in serum and 477 upregulated in BH, representing approximately 30–35% of the filtered gene set. This large, broadly balanced transcriptional response suggests that both conditions drive distinct active transcriptional programs rather than one condition globally suppressing expression. The volcano plot shows several genes with exceptionally high statistical confidence (-log10 padj > 200), reflecting the substantial sequencing depth (~32–38 million reads per sample) provided high statistical power.
+
+![Volcano plot](assets/volcano_plot.png)
+
+The MA plot confirmed that DESeq2 normalization was effective, with the bulk of non-significant genes centered around log2FC = 0 across all expression levels.
+
+![Ma plot](assets/ma_plot.png)
+
+The top 20 DEG heatmap showed clean, unambiguous separation of the two conditions, with all three replicates within each condition clustered together. Moreover, the top serum-upregulated genes included multiple purine biosynthesis genes (purM, purB, purH, purL) and nutrient acquisition genes (dppE, folT_1), while the top BH-upregulated genes were dominated by fatty acid biosynthesis genes (accA, fabH), suggesting a coherent biological signal driven by the nutrient availability difference between the two conditions.
+
+![Top 20 heatmap](assets/top20_deg_heatmap.png)
+
+### Top 20 DEGs
+
+|    | GeneID         | Name   |   baseMean | `log2FoldChange` |  `lfcSE` |     stat |     `pvalue` |       `padj` | significant   |
+|---:|:---------------|:-------|-----------:|-----------------:|---------:|---------:|-------------:|-------------:|:--------------|
+|  1 | LBPAPNCJ_00211 | -      |   2606.65  |          6.69135 | 0.165435 |  40.447  | 0            | 0            | Up in Serum   |
+|  2 | LBPAPNCJ_01534 | -      |   8208.31  |          7.61211 | 0.151214 |  50.3399 | 0            | 0            | Up in Serum   |
+|  3 | LBPAPNCJ_00209 | -      |   1921.05  |          5.96118 | 0.156371 |  38.122  | 5.54385e-318 | 5.03382e-315 | Up in Serum   |
+|  4 | LBPAPNCJ_01533 | dppE   |   1192.64  |          5.69854 | 0.152992 |  37.2473 | 1.17282e-303 | 7.98689e-301 | Up in Serum   |
+|  5 | LBPAPNCJ_00794 | queT_2 |   1583.25  |          5.0745  | 0.149795 |  33.8764 | 1.4842e-251  | 8.08595e-249 | Up in Serum   |
+|  6 | LBPAPNCJ_02582 | purM   |   1425.32  |          7.58651 | 0.230966 |  32.8468 | 1.26403e-236 | 5.73869e-234 | Up in Serum   |
+|  7 | LBPAPNCJ_00870 | adhE   |   1241.7   |          4.94033 | 0.155024 |  31.8682 | 7.37117e-223 | 2.86844e-220 | Up in Serum   |
+|  8 | LBPAPNCJ_01551 | folT_1 |   1055.06  |          4.12874 | 0.135933 |  30.3733 | 1.23589e-202 | 4.20821e-200 | Up in Serum   |
+|  9 | LBPAPNCJ_00059 | accA   |   1094.95  |         -4.61663 | 0.153565 | -30.0631 | 1.47239e-198 | 4.45642e-196 | Up in BH      |
+| 10 | LBPAPNCJ_02578 | ydhF   |    702.318 |          6.16621 | 0.21306  |  28.9412 | 3.62291e-184 | 9.86882e-182 | Up in Serum   |
+| 11 | LBPAPNCJ_02584 | purL   |   1281.19  |          8.36101 | 0.293403 |  28.4966 | 1.28921e-178 | 3.19254e-176 | Up in Serum   |
+| 12 | LBPAPNCJ_01549 | msmX   |    553.672 |          6.10767 | 0.222145 |  27.494  | 2.06918e-166 | 4.69703e-164 | Up in Serum   |
+| 13 | LBPAPNCJ_01399 | -      |    722.855 |          3.98228 | 0.147423 |  27.0126 | 1.04993e-160 | 2.2e-158     | Up in Serum   |
+| 14 | LBPAPNCJ_02589 | purB   |    535.487 |          3.75529 | 0.144695 |  25.9531 | 1.67821e-148 | 3.26531e-146 | Up in Serum   |
+| 15 | LBPAPNCJ_00061 | cfiB   |    555.058 |         -4.6149  | 0.182656 | -25.2655 | 7.64635e-141 | 1.38858e-138 | Up in BH      |
+| 16 | LBPAPNCJ_00068 | fabH   |    505.97  |         -4.29315 | 0.173422 | -24.7555 | 2.70375e-135 | 4.60313e-133 | Up in BH      |
+| 17 | LBPAPNCJ_02967 | ohrB_2 |    331.85  |          5.12442 | 0.21543  |  23.7869 | 4.5614e-125  | 7.30898e-123 | Up in Serum   |
+| 18 | LBPAPNCJ_03103 | -      |   1813.52  |          2.51376 | 0.10775  |  23.3295 | 2.2278e-120  | 3.3714e-118  | Up in Serum   |
+| 19 | LBPAPNCJ_02580 | purH   |   1336.02  |          7.2919  | 0.322905 |  22.5822 | 6.48383e-113 | 9.29576e-111 | Up in Serum   |
+| 20 | LBPAPNCJ_00386 | -      |    438.68  |         -3.96042 | 0.175422 | -22.5766 | 7.36533e-113 | 1.00316e-110 | Up in BH      |
+
