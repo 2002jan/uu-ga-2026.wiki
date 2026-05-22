@@ -176,3 +176,61 @@ The original study identified 860 DEGs representing 27.8% of the genome, using a
 The most important finding from Zhang et al. is the upregulation of the *de novo* purine biosynthesis pathway in serum which is strongly reproduced in our results. Multiple *pur* operon genes (purM, purB, purH, purL) appear among the most significantly differentially expressed genes in our dataset, with log2 fold changes of 4-8 and adjusted p-values approaching zero. This is consistent with the biological interpretation that serum is a purine-limited environment, forcing *E. faecium* to activate *de novo* purine synthesis for survival and replication. The upregulation of fatty acid biosynthesis genes (accA, fabH) in BH medium is also consistent with the paper's findings regarding active membrane biogenesis during growth in a nutrient-rich laboratory medium.
 
 Top 3 DEGs in our analysis (LBPAPNCJ_00211, LBPAPNCJ_01534, LBPAPNCJ_00209) could not be assigned gene names by Prokka, yet show some of the highest fold changes in the entire dataset (log2FC 5.96-7.61, all strongly upregulated in serum). Zhang et al. reported a 58.4 kbp prophage-like gene cluster with significantly higher expression in serum, and these unnamed  genes in my assembly are strong candidates for belonging to this cluster. 
+
+# Extra analysis
+
+## ResFinder Resistance Analysis
+
+Antimicrobial resistance profiling was performed using `ResFinder` hosted on [DTU servers](https://genepi.food.dtu.dk/resfinder), with default settings, against the assembled *E. faecium* genome. The analysis identified four resistance genes and 21 chromosomal point mutations spanning five antibiotic classes. The complete predicted phenotype is summarised in the species-specific phenotype table below.
+
+| Resistance gene | Identity | Coverage | Contig | Position in contig | Phenotype |
+|---|---|---|---|---|---|
+| aac(6')-Ii | 99.64% | 100% | tig00000001 (chromosome) | 1,519,999–1,520,547 | Tobramycin, Gentamicin, Dibekacin, Sisomicin, Netilmicin |
+| msr(C) | 98.99% | 100% | tig00000001 (chromosome) | 482,488–483,966 | Erythromycin, Telithromycin, Quinupristin, Pristinamycin IA, Virginiamycin S |
+| VanHAX | 100.00% | 100% | tig00000005 (plasmid) | 4,974–7,580 | Vancomycin, Teicoplanin |
+| VanHAX | 99.96% | 99.96% | tig00000005 (plasmid) | 37,396–40,001 | Vancomycin, Teicoplanin |
+
+The most significant finding was the detection of the **VanHAX** operon on **tig00000005**, confirming this is a plasmid and directly corroborating the prediction from QUAST that the unaligned contigs carry accessory genome content. VanHAX was found in two copies on this plasmid (at positions 4,974–7,580 and 37,396–40,001) with near-perfect identity (100% and 99.96%), conferring high-level resistance to both vancomycin and teicoplanin. Plasmid-borne VanA resistance is horizontally transferable between strains and species, which is of considerable clinical and epidemiological concern. Fluoroquinolone resistance was explained by two point mutations in the quinolone resistance-determining regions: gyrA E87G and parC S80I. Ampicillin resistance was attributed to 19 point mutations in *pbp5*, the penicillin-binding protein 5 gene. Both aac(6')-Ii (aminoglycoside resistance) and msr(C) (macrolide/streptogramin resistance) were detected on the main chromosome and represent intrinsic resistance genes present in virtually all *E. faecium* strains rather than acquired resistance. Moreover, no resistance was detected for linezolid, tigecycline, or chloramphenicol, representing the remaining treatment options for this strain.
+
+### Predicted Resistance Phenotype — *E. faecium* Specific
+
+| Antimicrobial | Class | Phenotype | Match | Genetic background |
+|---|---|---|---|---|
+| Vancomycin | Glycopeptide | Resistant | 3 | VanHAX |
+| Teicoplanin | Glycopeptide | Resistant | 3 | VanHAX |
+| Ampicillin | Beta-lactam | Resistant | 3 | pbp5 mutations |
+| Ciprofloxacin | Quinolone | Resistant | 3 | gyrA E87G, parC S80I |
+| Gentamicin | Aminoglycoside | Resistant | 2 | aac(6')-Ii |
+| Erythromycin | Macrolide | Resistant | 2 | msr(C) |
+| Quinupristin+dalfopristin | Streptogramin | No resistance | 0 | — |
+| Linezolid | Oxazolidinone | No resistance | 0 | — |
+| Tetracycline | Tetracycline | No resistance | 0 | — |
+| Chloramphenicol | Amphenicol | No resistance | 0 | — |
+| Tigecycline | Tetracycline | No resistance | 0 | — |
+| Fosfomycin | Fosfomycin | No resistance | 0 | — |
+
+### Chromosomal Point Mutations
+
+| Gene | Mutation | Nucleotide change | Amino acid change | Resistance | PMID |
+|---|---|---|---|---|---|
+| gyrA | p.E87G | GAG → GGG | E → G | Nalidixic acid, Ciprofloxacin | 12373497 |
+| parC | p.S80I | AGC → ATC | S → I | Nalidixic acid, Ciprofloxacin | 12373497 |
+| pbp5 | p.V24A | GTA → GCA | V → A | Ampicillin | 25182648 |
+| pbp5 | p.S27G | AGT → GGT | S → G | Ampicillin | 25182648 |
+| pbp5 | p.R34Q | CGG → CAG | R → Q | Ampicillin | 25182648 |
+| pbp5 | p.G66E | GGA → GAA | G → E | Ampicillin | 25182648 |
+| pbp5 | p.A68T | GCA → ACA | A → T | Ampicillin | 25182648 |
+| pbp5 | p.E85D | GAA → GAT | E → D | Ampicillin | 25182648 |
+| pbp5 | p.E100Q | GAG → CAG | E → Q | Ampicillin | 25182648 |
+| pbp5 | p.K144Q | AAA → CAA | K → Q | Ampicillin | 25182648 |
+| pbp5 | p.T172A | ACA → GCA | T → A | Ampicillin | 25182648 |
+| pbp5 | p.L177I | TTA → ATA | L → I | Ampicillin | 25182648 |
+| pbp5 | p.D204G | GAC → GGC | D → G | Ampicillin | 25182648 |
+| pbp5 | p.A216S | GCA → TCC | A → S | Ampicillin | 25182648 |
+| pbp5 | p.T324A | ACA → GCA | T → A | Ampicillin | 25182648 |
+| pbp5 | p.M485A | ATG → GCG | M → A | Ampicillin | 25182648 |
+| pbp5 | p.N496K | AAT → AAA | N → K | Ampicillin | 25182648 |
+| pbp5 | p.A499T | GCA → ACA | A → T | Ampicillin | 25182648 |
+| pbp5 | p.E525D | GAG → GAT | E → D | Ampicillin | 25182648 |
+| pbp5 | p.E629V | GAA → GTA | E → V | Ampicillin | 25182648 |
+| pbp5 | p.P667S | CCC → TCG | P → S | Ampicillin | 25182648 |
