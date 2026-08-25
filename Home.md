@@ -90,6 +90,29 @@ Compared to the reference strain (annotated by NCBI PGAP), the assembly has 325 
 
 The RNA complement is consistent with a complete assembly. The 20 rRNA genes represent 6-7 full rRNA operons, closely matching the 6 complete operons in the reference (6x5S, 6x16S, 6x23S). The tRNA count of 85 exceeds the reference's 70, with the additional tRNAs likely residing on the strain-specific contigs absent from the reference. The presence of a single tmRNA confirms the core chromosome is intact. Overall, the annotation results look good when compared with the reference and consistent with a near-complete assembly of a divergent strain carrying additional genome content.
 
+## RNA-Seq trimming
+
+Before using the RNA-Seq reads I ran a QC/trimming pipeline on the raw reads for all six samples: `FastQC` on the raw reads ([Job script](https://github.com/2002jan/uu-ga-2026/blob/master/code/rna_trimming/raw_qc.job)), trimming using `Trimmomatic` ([Job script](https://github.com/2002jan/uu-ga-2026/blob/master/code/rna_trimming/trimming.job)), and finally `FastQC` on the trimmed output ([Job script](https://github.com/2002jan/uu-ga-2026/blob/master/code/rna_trimming/trimmed_qc.job)), with every QC run aggregated using `MultiQC`.
+
+The raw reads failed two `FastQC` modules across the board: `Adapter Content` (climbing up to ~45% by the end of the read) and `Overrepresented Sequences`, both expected for untrimmed, rRNA-heavy RNA-Seq data. `Per Base Sequence Content` also failed on the Serum samples, which is a normal artifact of random hexamer priming rather than an actual quality issue. Full `MultiQC` report for raw RNA-Seq reads can be view [here](https://2002jan.github.io/uu-ga-2026/results/raw_rna_qc/multiqc/multiqc_rna_raw.html).
+
+![FastQC raw RNA-Seq status checks](https://github.com/2002jan/uu-ga-2026/wiki/assets/fastqc-status-raw-rna.png)
+
+For trimming I used `ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36`, standard values that balance removing low quality/adapter sequence against not over-trimming. Only ~4-5% of pairs were fully dropped, but a notably large fraction (38-45%) survived as forward-only (R1), with reverse-only survival negligible (~0.2%). Cross-referencing the raw `FastQC` `percent_fails`, R2 consistently failed one more module than R1 in every sample, so this looks like a real systematic quality difference. 
+
+| Sample | Condition | Input pairs | Both surviving | Forward only | Dropped |
+| --- | --- | --- | --- | --- | --- |
+| ERR1797969 | Serum | 25 937 368 | 13 206 103 (50.92%) | 11 615 499 (44.78%) | 1 070 753 (4.13%) |
+| ERR1797970 | Serum | 26 634 380 | 14 843 614 (55.73%) | 10 530 060 (39.54%) | 1 210 808 (4.55%) |
+| ERR1797971 | Serum | 27 609 615 | 14 186 338 (51.38%) | 11 830 281 (42.85%) | 1 545 834 (5.60%) |
+| ERR1797972 | BH | 27 078 884 | 13 896 690 (51.32%) | 11 776 428 (43.49%) | 1 357 207 (5.01%) |
+| ERR1797973 | BH | 23 953 340 | 13 831 750 (57.74%) | 9 150 880 (38.20%) | 923 316 (3.85%) |
+| ERR1797974 | BH | 23 240 177 | 12 544 127 (53.98%) | 9 574 381 (41.20%) | 1 080 073 (4.65%) |
+
+Post-trimming, `Adapter Content` flips from fail to pass across all samples (under 5% along the whole read length), confirming the adapter clipping worked. `Overrepresented Sequences` and `Sequence Duplication Levels` remain flagged, still consistent with rRNA contamination rather than a trimming problem. `MultiQC` report for trimmed RNA-Seq reads can be view [here](https://2002jan.github.io/uu-ga-2026/results/trimmed_rna_qc/multiqc/multiqc_trimmed.html).
+
+![FastQC trimmed RNA-Seq status checks](https://github.com/2002jan/uu-ga-2026/wiki/assets/fastqc-status-trimmed-rna.png)
+
 ## BWA Alignment
 
 For this step I used `BWA` to align transcriptomics data against the annotated genome. Firstly I indexed the genome and then used `bwa mem` to align both paired and single reads, merged all the outputs for each sample using `samtools merge` and finally calculated stats also using `samtools` ([For full script click here](../blob/master/code/07_bwa_align.job)).
