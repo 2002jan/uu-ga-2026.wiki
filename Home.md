@@ -94,7 +94,7 @@ The RNA complement is consistent with a complete assembly. The 20 rRNA genes rep
 
 Before using the RNA-Seq reads I ran a QC/trimming pipeline on the raw reads for all six samples: `FastQC` on the raw reads ([Job script](https://github.com/2002jan/uu-ga-2026/blob/master/code/rna_trimming/raw_qc.job)), trimming using `Trimmomatic` ([Job script](https://github.com/2002jan/uu-ga-2026/blob/master/code/rna_trimming/trimming.job)), and finally `FastQC` on the trimmed output ([Job script](https://github.com/2002jan/uu-ga-2026/blob/master/code/rna_trimming/trimmed_qc.job)), with every QC run aggregated using `MultiQC`.
 
-The raw reads failed two `FastQC` modules across the board: `Adapter Content` (climbing up to ~45% by the end of the read) and `Overrepresented Sequences`, both expected for untrimmed, rRNA-heavy RNA-Seq data. `Per Base Sequence Content` also failed on the Serum samples, which is a normal artifact of random hexamer priming rather than an actual quality issue. Full `MultiQC` report for raw RNA-Seq reads can be view [here](https://2002jan.github.io/uu-ga-2026/results/raw_rna_qc/multiqc/multiqc_rna_raw.html).
+The raw reads failed two `FastQC` modules across the board: `Adapter Content` (climbing up to ~45% by the end of the read) and `Overrepresented Sequences`, both expected for untrimmed, rRNA-heavy RNA-Seq data. Full `MultiQC` report for raw RNA-Seq reads can be view [here](https://2002jan.github.io/uu-ga-2026/results/raw_rna_qc/multiqc/multiqc_rna_raw.html).
 
 ![FastQC raw RNA-Seq status checks](https://github.com/2002jan/uu-ga-2026/wiki/assets/fastqc-status-raw-rna.png)
 
