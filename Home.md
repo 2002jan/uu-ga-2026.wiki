@@ -115,6 +115,8 @@ Post-trimming, `Adapter Content` flips from fail to pass across all samples (und
 
 ## BWA Alignment
 
+> Note: the alignment and expression results below were generated using the provided pre-trimmed reads, prior to the trimming step being added; the two are highly consistent (within ~1% of read counts retained).
+
 For this step I used `BWA` to align transcriptomics data against the annotated genome. Firstly I indexed the genome and then used `bwa mem` to align both paired and single reads, merged all the outputs for each sample using `samtools merge` and finally calculated stats also using `samtools` ([For full script click here](../blob/master/code/07_bwa_align.job)).
 
 | Sample | Total reads | % Mapped | % Properly paired | Secondary alignments | Singletons |
