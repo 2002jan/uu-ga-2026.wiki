@@ -54,7 +54,11 @@ Third tool I used for evaluation was `Mummer`, using which I generated a Mummer 
 
 ![Mummer plot](assets/mummer.png)
 
-Alignment plot reveals a dominant reverse diagonal across the largest contig (tig00000002), indicating the chromosome was assembled in reverse relative to the reference. Two forward diagonal segments aligning to opposite termini of the reference confirm the prokaryotic circular chromosome, as the assembly and reference are linearized at different positions. Small contigs show no coherent alignment to the reference, consistent with plasmids.
+The plot is dominated by a single contig spanning ~85–90% of the y-axis and containing all significant alignments, consistent with the `Quast` result that one 2.77 Mb contig covers essentially the whole chromosome. Reference coverage is continuous from 0 to 2.75 Mb with no large gaps. The alignments fall into three blocks: two forward diagonals against the last \~500 kb and first \~800 kb of the reference, and a long reverse diagonal covering the remaining \~1.2 Mb. The two forward blocks are really one continuous run given the chromosome is circular (`suggestCircular=yes` from `blast`), so the split just reflects assembly and reference being linearized at different origins.
+
+The central reverse block is likely caused by a genuine large inversion from recombination between inverted repeats, though a `Canu` misassembly across a repeat, or real rearrangement between strains, cannot be excluded.
+
+Small contigs show no coherent alignment to the reference, consistent with plasmids.
 
 ### BCFtools Variant Analysis
 
@@ -94,7 +98,7 @@ The RNA complement is consistent with a complete assembly. The 20 rRNA genes rep
 
 Before using the RNA-Seq reads I ran a QC/trimming pipeline on the raw reads for all six samples: `FastQC` on the raw reads ([Job script](https://github.com/2002jan/uu-ga-2026/blob/master/code/rna_trimming/raw_qc.job)), trimming using `Trimmomatic` ([Job script](https://github.com/2002jan/uu-ga-2026/blob/master/code/rna_trimming/trimming.job)), and finally `FastQC` on the trimmed output ([Job script](https://github.com/2002jan/uu-ga-2026/blob/master/code/rna_trimming/trimmed_qc.job)), with every QC run aggregated using `MultiQC`.
 
-The raw reads failed two `FastQC` modules across the board: `Adapter Content` (climbing up to ~45% by the end of the read) and `Overrepresented Sequences`, both expected for untrimmed, rRNA-heavy RNA-Seq data. Full `MultiQC` report for raw RNA-Seq reads can be view [here](https://2002jan.github.io/uu-ga-2026/results/raw_rna_qc/multiqc/multiqc_rna_raw.html).
+The raw reads failed two `FastQC` modules across the board: `Adapter Content` (climbing up to ~45% by the end of the read) and `Overrepresented Sequences`, both expected for untrimmed, rRNA-heavy RNA-Seq data. Full `MultiQC` report for raw RNA-Seq reads can be viewed [here](https://2002jan.github.io/uu-ga-2026/results/raw_rna_qc/multiqc/multiqc_rna_raw.html).
 
 ![FastQC raw RNA-Seq status checks](https://github.com/2002jan/uu-ga-2026/wiki/assets/fastqc-status-raw-rna.png)
 
@@ -109,7 +113,7 @@ For trimming I used `ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLI
 | ERR1797973 | BH | 23 953 340 | 13 831 750 (57.74%) | 9 150 880 (38.20%) | 923 316 (3.85%) |
 | ERR1797974 | BH | 23 240 177 | 12 544 127 (53.98%) | 9 574 381 (41.20%) | 1 080 073 (4.65%) |
 
-Post-trimming, `Adapter Content` flips from fail to pass across all samples (under 5% along the whole read length), confirming the adapter clipping worked. `Overrepresented Sequences` and `Sequence Duplication Levels` remain flagged, still consistent with rRNA contamination rather than a trimming problem. `MultiQC` report for trimmed RNA-Seq reads can be view [here](https://2002jan.github.io/uu-ga-2026/results/trimmed_rna_qc/multiqc/multiqc_trimmed.html).
+Post-trimming, `Adapter Content` flips from fail to pass across all samples (under 5% along the whole read length), confirming the adapter clipping worked. `Overrepresented Sequences` and `Sequence Duplication Levels` remain flagged, still consistent with rRNA contamination rather than a trimming problem. `MultiQC` report for trimmed RNA-Seq reads can be viewed [here](https://2002jan.github.io/uu-ga-2026/results/trimmed_rna_qc/multiqc/multiqc_trimmed.html).
 
 ![FastQC trimmed RNA-Seq status checks](https://github.com/2002jan/uu-ga-2026/wiki/assets/fastqc-status-trimmed-rna.png)
 
